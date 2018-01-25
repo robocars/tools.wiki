@@ -12,6 +12,22 @@ ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
 update_config=1
 country=FR
 
+# Example for a simple WiFi hotspot (samsung tablet here)
+network={
+        ssid="<tabled ssid>"
+        priority=1
+        psk="<wifi password>"
+}
+
+# Second example for a simple WiFi hotspot (apple iPhone 7s here)
+network={
+        ssid="<iPhone 7s SSID>"
+        priority=2
+        psk="<wifi password>"
+        key_mgmt=WPA-PSK
+}
+
+# Example for a complex corporate network (WPA-PEAP auth)
 network={
         ssid="WINET"
         proto=RSN
