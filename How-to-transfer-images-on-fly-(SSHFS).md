@@ -78,6 +78,12 @@ start/restart autofs :
 sudo service autofs restart
 ``` 
 
+You should see now an new entry in your raspberry's /net directory :
+```sh
+ls /net
+<remote machine name>
+```
+
 #### Debug autofs
 Stop autofs service
 ```sh 
