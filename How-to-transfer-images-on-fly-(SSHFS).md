@@ -28,4 +28,61 @@ ln -s /mnt/sshfs data
 sshfs <ipn>@<remote hostname>.local:<remote dir> /mnt/sshfs
 
 ### Automatically
-to do
+We will use autofs to automatically mount sshfs partition between raspberry and a laptop/desktop.
+
+#### Setting passwordless SSH connection to your laptop/desktop
+(we use sudo here because autofs run as root)
+  
+##### Create your rsa key on your raspberry:
+```sh
+sudo ssh-keygen -t rsa
+```
+##### From your raspberry, transfert your pmublic key to your laptop/desktop (you will be asked for your laptop/desktop password):
+```sh
+sudo ssh-copy-id -i /root/.ssh/id_rsa.pub <remote username>@<remote machine>
+```
+##### Test that now, SSH connection from your raspberry to your laptop/desktop is not asking anymore your password.
+```sh
+sudo ssh <remote username>@<remote machine>
+```
+#### Install sshfs
+```sh
+sudo apt-get install sshfs
+```
+#### Install autofs
+Install the package :
+```sh
+sudo apt-get install autofs
+``` 
+Configure the package :
+```sh
+sudo vi /etc/auto.master
+```
+Add the following line:
+```
+/net   /etc/auto.sshfs  uid=1000,gid=1000, --timeout=30, --ghost
+```
+```sh
+sudo vi /etc/auto.sshfs
+``` 
+```sh
+<remote machine name> -fstype=fuse,port=22,rw,allow_other :sshfs\#<remote login>@<remote hostname/IP>\:<remote directory>
+```
+
+start/restart autofs :
+```sh 
+sudo service autofs restart
+``` 
+
+#### Debug autofs
+Stop autofs service
+```sh 
+sudo service autofs stop
+``` 
+Start it manually in debug mode
+```sh 
+sudo automount -f -v
+``` 
+
+
+
