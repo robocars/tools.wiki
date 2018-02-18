@@ -1,14 +1,15 @@
-Today, the typical workflow on donkey includes : 
-- drive manually the car, the car recording the images and associated steering and throttle
-- transfert the images and annotation back to a laptop/desktop/cloud to perform model training
+Today, the typical workflow on donkeycar includes : 
+- drive manually the car, the car recording images and associated steering and throttle value
+- transfert the images and annotation (as jpg and json files) back to a laptop/desktop/cloud to perform model training
 
-We can merge those two steps to have continuous sync of data over the network and avoid to loss data.
-To do that, we create a filesystem over the network with SSHFS.
+We can merge those two steps to have continuous sync of data over the network and then saving time and avoiding losing data.
+
+This recipe suggests to create a filesystem over the network with SSHFS.
 SSHFS server would be the laptop/desktop, and client would run on our raspberry pi.
 
 To do that, 
-# On you mac
-go there https://osxfuse.github.io/ and install SSHFS and FUSE packages
+# On you desktop/laptop (tested with a macbook), install SSHFS.
+(for mac : https://osxfuse.github.io/ and install SSHFS and FUSE packages)
 
 # On raspberry pi :
 
@@ -25,10 +26,11 @@ ln -s /mnt/sshfs data
 ## Mount SSHFS 
 
 ### Manually 
-sshfs <ipn>@<remote hostname>.local:<remote dir> /mnt/sshfs
+sshfs <ipn>@<remote hostname>.local:<remote dir> <local dir>
 
 ### Automatically
 We will use autofs to automatically mount sshfs partition between raspberry and a laptop/desktop.
+To be effective, the configuration needs to know the ip address of your laptop/desktop, which is most of the time dynamically allocated by the network (DHCP). To overcome this issue, we use mdns (.local) name (require mdns support on raspberry and your laptop/desktop). 
 
 #### Setting passwordless SSH connection to your laptop/desktop
 (we use sudo here because autofs run as root)
