@@ -56,7 +56,7 @@ Install the package :
 ```sh
 sudo apt-get install autofs
 ``` 
-Configure the package :
+Edit the master configuration file :
 ```sh
 sudo vi /etc/auto.master
 ```
@@ -64,9 +64,11 @@ Add the following line:
 ```
 /net   /etc/auto.sshfs  uid=1000,gid=1000, --timeout=30, --ghost
 ```
+Create a sshfs specific configuration file :
 ```sh
 sudo vi /etc/auto.sshfs
 ``` 
+Add the following lines:
 ```sh
 <remote machine name> -fstype=fuse,port=22,rw,allow_other :sshfs\#<remote login>@<remote hostname/IP>\:<remote directory>
 ```
