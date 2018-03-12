@@ -14,14 +14,18 @@ To do that,
 # On raspberry pi :
 
 ## Prepare raspberry
+```sh 
 sudo apt-get install sshfs
 sudo mkdir /mnt/sshfs
 sudo chmod a+r+w /mnt/sshfs
+```
 
 ## Prepare donkey
+```sh
 cd <donkey install dir>
 rm -r -f data
 ln -s /mnt/sshfs data
+```
 
 ## Mount SSHFS 
 
