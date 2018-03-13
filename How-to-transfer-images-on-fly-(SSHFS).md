@@ -16,15 +16,13 @@ To do that,
 ## Prepare raspberry
 ```sh 
 sudo apt-get install sshfs
-sudo mkdir /mnt/sshfs
-sudo chmod a+r+w /mnt/sshfs
 ```
 
 ## Prepare donkey
 ```sh
 cd <donkey install dir>
 rm -r -f data
-ln -s /mnt/sshfs data
+ln -s /net/<remote machine name> data
 ```
 
 ## Mount SSHFS 
