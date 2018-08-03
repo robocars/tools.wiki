@@ -38,6 +38,7 @@ Pi setup goodies :
 
 Optimizations :
 * [[Image enhancement]]
+* [[Speed up model loading]]
 
 ## External Links
 * main DIY Robocars https://diyrobocars.com/
