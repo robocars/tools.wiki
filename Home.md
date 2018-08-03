@@ -36,6 +36,9 @@ Pi setup goodies :
 * Enable Pi Station + AP over Wifi (not actually recommended because of channel setting, preferring BT) :
   * http://imti.co/post/145442415333/raspberry-pi-3-wifi-station-ap
 
+Optimizations :
+* [[Image enhancement]]
+
 ## External Links
 * main DIY Robocars https://diyrobocars.com/
 * Autonomous Racing Competition http://f1tenth.org/car-assembly
